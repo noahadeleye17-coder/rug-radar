@@ -1,5 +1,5 @@
 // Takes the README screenshots with headless Chrome over the DevTools protocol.
-// Usage: node scripts/screenshots.mjs <out-dir> <shot.json>   (shot list: [{name, url, cookie?, wait?}])
+// Usage: node scripts/screenshots.mjs <out-dir> <shot.json>   (shot list: [{name, url, width?, height?, full?, scale?, cookie?, wait?}])
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -31,11 +31,16 @@ await send("Page.enable");
 await send("Network.enable");
 for (const s of shots) {
   const w = s.width ?? 390, h = s.height ?? 844;
-  await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: w < 600 });
+  await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: s.scale ?? 2, mobile: w < 600 });
   if (s.cookie) await send("Network.setCookie", { name: s.cookie.name, value: s.cookie.value, url: s.url });
   await send("Page.navigate", { url: s.url });
   await sleep(s.wait ?? 5000);
-  const { result } = await send("Page.captureScreenshot", { format: "png" });
+  let clip;
+  if (s.full) {
+    const m = await send("Page.getLayoutMetrics");
+    clip = { x: 0, y: 0, width: w, height: Math.ceil(m.result.cssContentSize.height), scale: 1 };
+  }
+  const { result } = await send("Page.captureScreenshot", { format: "png", ...(clip ? { clip, captureBeyondViewport: true } : {}) });
   writeFileSync(join(outDir, `${s.name}.png`), Buffer.from(result.data, "base64"));
   console.log("saved", s.name);
 }

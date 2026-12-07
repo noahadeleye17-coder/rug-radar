@@ -1,36 +1,62 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0b1210;
-  --color-panel: #111b18;
-  --color-line: #1f2e29;
-  --color-text: #e6f2ee;
-  --color-dim: #8aa39b;
-  --color-safe: #2ee59d;
-  --color-caution: #ffc24b;
-  --color-danger: #ff5a4e;
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #050505;
+  --color-panel: #0d0d0d;
+  --color-raised: #171717;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-text: #f4f4f2;
+  --color-dim: #8b8b88;
+  --color-lime: #8cff2e;
+  --color-safe: #8cff2e;
+  --color-caution: #ffb547;
+  --color-danger: #ff5547;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html, body, #root { min-height: 100%; }
-body {
-  background:
-    radial-gradient(circle at 50% -20%, rgba(46, 229, 157, .10), transparent 55%),
-    var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+html { scroll-behavior: smooth; }
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* Headings: medium weight, tight tracking */
+.h-display { font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; }
+.h-section { font-weight: 500; letter-spacing: -0.04em; line-height: 1.08; }
+
+/* Cards: hairline border, faint top highlight */
+.card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 40%), var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+}
+.card-sm { border-radius: 16px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Floating glass nav */
+.glass { background: rgb(5 5 5 / 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--color-line); }
+
+/* Lime glow behind the hero */
+.glow { background: radial-gradient(ellipse 60% 50% at 50% 0%, rgb(140 255 46 / 0.16), transparent 70%); }
+.grid-fade {
+  background-image: linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
 }
 
-.panel { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 14px; }
-.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* The live call in the hero, tilted like a product shot */
+.tilt { transform: perspective(1600px) rotateX(14deg) scale(0.98); transform-origin: 50% 0%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tilt:hover { transform: perspective(1600px) rotateX(4deg) scale(1); }
 
-:focus-visible { outline: 2px solid var(--color-safe); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; border-radius: 10px; }
 
 @keyframes sweep { to { transform: rotate(360deg) } }
 .sweep { animation: sweep 4s linear infinite; transform-origin: 50% 50%; }
-@keyframes ping { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.2); opacity: 0 } }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.4); opacity: 0 } }
 .ping { animation: ping 1.8s ease-out infinite; }
+@keyframes rise { from { transform: translateY(16px); opacity: 0 } to { transform: none; opacity: 1 } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
 
-@media (prefers-reduced-motion: reduce) { .sweep, .ping { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .sweep, .ping, .rise { animation: none !important; }
+  .tilt { transform: none; }
+}

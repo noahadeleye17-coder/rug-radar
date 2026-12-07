@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Feed } from "./pages/Feed.tsx";
+import { Home } from "./pages/Home.tsx";
 import { Pool } from "./pages/Pool.tsx";
 
 export const navigate = (to: string) => {
@@ -16,5 +16,5 @@ export default function App() {
     return () => window.removeEventListener("popstate", on);
   }, []);
   const pool = path.match(/^\/pool\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
-  return pool ? <Pool address={pool[1]} /> : <Feed />;
+  return pool ? <Pool address={pool[1]} /> : <Home />;
 }

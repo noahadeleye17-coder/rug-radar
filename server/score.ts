@@ -159,7 +159,7 @@ export function runChecks(i: ScoreInputs): Check[] {
   // 4: CoinGecko honeypot flag
   c.push({
     key: "honeypot", label: "Honeypot flag", value: i.honeypot, hard: true,
-    display: i.honeypot === "yes" ? "flagged" : i.honeypot === "no" ? "not flagged" : "not checked",
+    display: i.honeypot === "yes" ? "flagged" : "no flag raised",
     threshold: "fail if CoinGecko flags it as a honeypot (you can buy but not sell)",
     // unknown is treated as a pass: CoinGecko returns "unknown" for most tokens
     result: i.honeypot === "yes" ? "fail" : "pass",
