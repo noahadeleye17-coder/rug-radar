@@ -29,8 +29,11 @@ export async function triggerBackground(req: Request | string, path: string, bod
     method: "POST",
     headers: { "content-type": "application/json", "x-internal": internalSecret() },
     body: JSON.stringify(body),
+    // don't follow redirects: a login wall in front of the site would otherwise look like success
+    redirect: "manual",
   });
-  if (res.status >= 400) throw new Error(`Background trigger failed: ${res.status}`);
+  // background functions always answer 202; anything else (a login page, a 404) means the job never started
+  if (res.status !== 202) throw new Error(`Background trigger for ${path} failed: got ${res.status}, expected 202`);
 }
 
 export const shortWallet = (w: string) => `${w.slice(0, 4)}…${w.slice(-4)}`;
