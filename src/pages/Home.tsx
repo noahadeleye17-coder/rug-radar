@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { CallCard } from "../components/CallCard.tsx";
-import { Badge, Eyebrow, go, Shell } from "../components/Layout.tsx";
+import { Badge, Blip, Eyebrow, go, Shell } from "../components/Layout.tsx";
 import { getFeed, getPool, type Feed, type PoolCall, type Verdict } from "../lib/api.ts";
 import { EXPLAIN } from "../lib/explain.ts";
 import { ago, usd } from "../lib/format.ts";
@@ -163,10 +163,13 @@ export function Home() {
             <div className="relative mx-auto h-28 w-28">
               <div className="absolute inset-0 rounded-full ring-1 ring-lime/25" />
               <div className="absolute inset-5 rounded-full ring-1 ring-lime/20" />
-              <svg viewBox="0 0 100 100" className="sweep absolute inset-0"><path d="M50 50 L50 0 A50 50 0 0 1 93 25 Z" fill="var(--color-lime)" fillOpacity=".25" /></svg>
-              <span className="absolute left-[68%] top-[22%] h-2 w-2 rounded-full bg-danger" />
-              <span className="absolute left-[30%] top-[60%] h-2 w-2 rounded-full bg-safe" />
-              <span className="absolute left-[60%] top-[70%] h-2 w-2 rounded-full bg-caution" />
+              <svg viewBox="0 0 100 100" className="absolute inset-0" aria-hidden>
+                <g className="sweep"><path d="M50 50 L50 0 A50 50 0 0 1 93.3 25 Z" fill="var(--color-lime)" fillOpacity=".25" /></g>
+                <Blip cx={78} cy={24} r={3.6} center={50} fill="var(--color-danger)" />
+                <Blip cx={26} cy={62} r={3.6} center={50} fill="var(--color-safe)" />
+                <Blip cx={64} cy={74} r={3.6} center={50} fill="var(--color-caution)" />
+                <circle cx={50} cy={50} r={2} fill="var(--color-lime)" />
+              </svg>
             </div>
           </Step>
           <Step n="02" title="Score" text="12 checks, worked out in code: who can print or freeze the token, how deep the pool is, who's buying and selling, who holds the supply.">

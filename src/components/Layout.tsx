@@ -8,6 +8,21 @@ export const go = (to: string) => (e: MouseEvent) => {
   navigate(to);
 };
 
+/** One full turn of the radar sweep, in seconds. Must match .sweep in index.css. */
+export const SWEEP_SECONDS = 4;
+/** The sweep's leading edge starts 60° clockwise from 12 o'clock (the wedge spans 0–60°). */
+const SWEEP_LEAD_DEG = 60;
+
+/**
+ * A radar blip: hidden until the sweep's leading edge reaches it, then it flashes and fades.
+ * The delay comes from the blip's angle around the centre, so it lights up exactly as the sweep passes.
+ */
+export function Blip({ cx, cy, r, center, fill }: { cx: number; cy: number; r: number; center: number; fill: string }) {
+  const angle = (Math.atan2(cx - center, center - cy) * 180) / Math.PI;
+  const delay = (((angle - SWEEP_LEAD_DEG) % 360) + 360) % 360 / 360 * SWEEP_SECONDS;
+  return <circle cx={cx} cy={cy} r={r} fill={fill} className="blip" style={{ animationDelay: `${delay.toFixed(3)}s` }} />;
+}
+
 export function Logo({ size = 26 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
@@ -15,7 +30,7 @@ export function Logo({ size = 26 }: { size?: number }) {
       <circle cx="16" cy="16" r="8.5" fill="none" stroke="var(--color-lime)" strokeOpacity=".25" />
       <g className="sweep"><path d="M16 16 L16 1.5 A14.5 14.5 0 0 1 28.6 8.8 Z" fill="var(--color-lime)" fillOpacity=".4" /></g>
       <circle cx="16" cy="16" r="1.6" fill="var(--color-lime)" />
-      <circle cx="22.5" cy="10.5" r="2" fill="var(--color-danger)" />
+      <Blip cx={22.5} cy={10.5} r={2.2} center={16} fill="var(--color-danger)" />
     </svg>
   );
 }

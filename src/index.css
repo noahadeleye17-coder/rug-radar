@@ -51,12 +51,21 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 
 @keyframes sweep { to { transform: rotate(360deg) } }
 .sweep { animation: sweep 4s linear infinite; transform-origin: 50% 50%; }
+/* Radar blip: bright the moment the sweep reaches it, then fades well before the next pass. Hidden until the first pass. */
+@keyframes blip {
+  0% { opacity: 1; transform: scale(1.5); }
+  6% { opacity: 1; transform: scale(1); }
+  40% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+.blip { opacity: 0; animation: blip 4s linear infinite backwards; transform-box: fill-box; transform-origin: center; }
 @keyframes ping { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.4); opacity: 0 } }
 .ping { animation: ping 1.8s ease-out infinite; }
 @keyframes rise { from { transform: translateY(16px); opacity: 0 } to { transform: none; opacity: 1 } }
 .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sweep, .ping, .rise { animation: none !important; }
+  .sweep, .ping, .rise, .blip { animation: none !important; }
+  .blip { opacity: 1; }
   .tilt { transform: none; }
 }
