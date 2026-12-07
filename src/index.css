@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b1210;
+  --color-panel: #111b18;
+  --color-line: #1f2e29;
+  --color-text: #e6f2ee;
+  --color-dim: #8aa39b;
+  --color-safe: #2ee59d;
+  --color-caution: #ffc24b;
+  --color-danger: #ff5a4e;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background:
+    radial-gradient(circle at 50% -20%, rgba(46, 229, 157, .10), transparent 55%),
+    var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.panel { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 14px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-safe); outline-offset: 2px; border-radius: 8px; }
+
+@keyframes sweep { to { transform: rotate(360deg) } }
+.sweep { animation: sweep 4s linear infinite; transform-origin: 50% 50%; }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.2); opacity: 0 } }
+.ping { animation: ping 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .sweep, .ping { animation: none !important; } }

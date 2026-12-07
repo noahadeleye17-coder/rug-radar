@@ -1,0 +1,966 @@
+[
+  {
+    "symbol": "Bog",
+    "pool": "CQ6YetmucJq2zGCgwLz23aHB2FPMJR9UUpFTMiYWsNuN",
+    "inputs": {
+      "pool": {
+        "address": "CQ6YetmucJq2zGCgwLz23aHB2FPMJR9UUpFTMiYWsNuN",
+        "dex": "pumpswap",
+        "createdAtMs": 1796625867000,
+        "reserveUsd": 19008.48,
+        "volume24hUsd": 338472.635386482,
+        "h1": {
+          "buys": 2784,
+          "sells": 1907,
+          "buyers": 354,
+          "sellers": 128
+        }
+      },
+      "mint": {
+        "mint": "BzCqZYHf9f3JzwoR6dGzbajhaaWEKzedFzFqSwrn94j2",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "Rass",
+    "pool": "DbohAUKEAMUzugZRWvsU44zeSiZ8quxz5xvgY2MEuhR6",
+    "inputs": {
+      "pool": {
+        "address": "DbohAUKEAMUzugZRWvsU44zeSiZ8quxz5xvgY2MEuhR6",
+        "dex": "pump-fun",
+        "createdAtMs": 1796625826000,
+        "reserveUsd": 13032.6125,
+        "volume24hUsd": 2723.0751281605,
+        "h1": {
+          "buys": 94,
+          "sells": 60,
+          "buyers": 24,
+          "sellers": 23
+        }
+      },
+      "mint": {
+        "mint": "FPyVipw2fXjpbt15SqW9Ys1tGAv1LtdGSSB2owNfpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "龙井",
+    "pool": "2hPpHf5vVMA9xDqDUWcUL9NEMm5nfhHcpv9p4UYvojf2",
+    "inputs": {
+      "pool": {
+        "address": "2hPpHf5vVMA9xDqDUWcUL9NEMm5nfhHcpv9p4UYvojf2",
+        "dex": "pumpswap",
+        "createdAtMs": 1796625791000,
+        "reserveUsd": 75441.0195,
+        "volume24hUsd": 1070802.58287879,
+        "h1": {
+          "buys": 2447,
+          "sells": 1261,
+          "buyers": 984,
+          "sellers": 24
+        }
+      },
+      "mint": {
+        "mint": "D1o5EiKrXYkEwLA1VgKLm2cBFeKbeJ34n4MpoLDuaYZ",
+        "program": "token",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0.12,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "🐸跳跳蛙",
+    "pool": "Aj61Ve1EzpSusqN8hyZcnyXaiXnhyMgYWNDpBndDu9Nm",
+    "inputs": {
+      "pool": {
+        "address": "Aj61Ve1EzpSusqN8hyZcnyXaiXnhyMgYWNDpBndDu9Nm",
+        "dex": "pumpswap",
+        "createdAtMs": 1796625788000,
+        "reserveUsd": 39936.4899,
+        "volume24hUsd": 73350.4701934379,
+        "h1": {
+          "buys": 1482,
+          "sells": 445,
+          "buyers": 1115,
+          "sellers": 105
+        }
+      },
+      "mint": {
+        "mint": "22kdfzudUgRPVfcxiKfAY8y7EEPYCqQEKuvPxLJNaisa",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "GIGACAT",
+    "pool": "4q5TZihQ8cEEUTxDo9xtfE9417jbPYQ336ScVGqEnVBm",
+    "inputs": {
+      "pool": {
+        "address": "4q5TZihQ8cEEUTxDo9xtfE9417jbPYQ336ScVGqEnVBm",
+        "dex": "pump-fun",
+        "createdAtMs": 1796625730000,
+        "reserveUsd": 10382.5991,
+        "volume24hUsd": 2075.7381653481,
+        "h1": {
+          "buys": 160,
+          "sells": 105,
+          "buyers": 5,
+          "sellers": 5
+        }
+      },
+      "mint": {
+        "mint": "Etv1jHrWKvzmyBvc1KYypZma29uovV9TWstqVuVzpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 1.27,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "danger"
+  },
+  {
+    "symbol": "BITCOINER",
+    "pool": "FAVxQTVgnrUTsEhGF8opzQfMHRHyqcchfqW6RHXC53mZ",
+    "inputs": {
+      "pool": {
+        "address": "FAVxQTVgnrUTsEhGF8opzQfMHRHyqcchfqW6RHXC53mZ",
+        "dex": "orca",
+        "createdAtMs": 1796625685000,
+        "reserveUsd": 121556.9614,
+        "volume24hUsd": 1385.9978316855,
+        "h1": {
+          "buys": 61,
+          "sells": 2,
+          "buyers": 61,
+          "sellers": 2
+        }
+      },
+      "mint": {
+        "mint": "ARLxtCiJzRgA95GnYexte8FGNAZ7EdwQs4FqjgT6ESaR",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": null,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "SOLMAS",
+    "pool": "7x5JZZEjykjTd1LbtVmTmJs1EHerHwGM71ruRsvjh1Wg",
+    "inputs": {
+      "pool": {
+        "address": "7x5JZZEjykjTd1LbtVmTmJs1EHerHwGM71ruRsvjh1Wg",
+        "dex": "meteora-dbc",
+        "createdAtMs": 1796625672000,
+        "reserveUsd": 22813.5648,
+        "volume24hUsd": 745.5592644963,
+        "h1": {
+          "buys": 44,
+          "sells": 28,
+          "buyers": 41,
+          "sellers": 27
+        }
+      },
+      "mint": {
+        "mint": "8wij2Pm4PiLQEhNkaoauS5xrbfzJvKnoP3NXJ4V8fqqq",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "LCAI",
+    "pool": "BgLZeYTvkdygnx1q4hxetM81ZLb6bjpEoBCPH5xp5TYL",
+    "inputs": {
+      "pool": {
+        "address": "BgLZeYTvkdygnx1q4hxetM81ZLb6bjpEoBCPH5xp5TYL",
+        "dex": "pumpswap",
+        "createdAtMs": 1796625625000,
+        "reserveUsd": 153564.5778,
+        "volume24hUsd": 2249744.83831532,
+        "h1": {
+          "buys": 4151,
+          "sells": 2402,
+          "buyers": 1384,
+          "sellers": 38
+        }
+      },
+      "mint": {
+        "mint": "6obVGfQMqvQmigiyJAehviHzVhSogtanBRvSehx1dA51",
+        "program": "token",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "UBF",
+    "pool": "8zPeAq7JbpSn6GpdTvehVZmecyb9T4KstQP2B9abKG7L",
+    "inputs": {
+      "pool": {
+        "address": "8zPeAq7JbpSn6GpdTvehVZmecyb9T4KstQP2B9abKG7L",
+        "dex": "pumpswap",
+        "createdAtMs": 1796625579000,
+        "reserveUsd": 324816.7949,
+        "volume24hUsd": 156953.336700329,
+        "h1": {
+          "buys": 2143,
+          "sells": 10,
+          "buyers": 1893,
+          "sellers": 9
+        }
+      },
+      "mint": {
+        "mint": "rYqwq91paekKA17bGaPSRKn3tSxruDWbb7eo5uGpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 99.33,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "Next",
+    "pool": "DQPhrCbLatcJoB28TuaSJhMCopSCzhNRd5tDwjma7fMw",
+    "inputs": {
+      "pool": {
+        "address": "DQPhrCbLatcJoB28TuaSJhMCopSCzhNRd5tDwjma7fMw",
+        "dex": "pumpswap",
+        "createdAtMs": 1796625574000,
+        "reserveUsd": 97871.6075,
+        "volume24hUsd": 2246463.50139367,
+        "h1": {
+          "buys": 4123,
+          "sells": 2463,
+          "buyers": 1317,
+          "sellers": 25
+        }
+      },
+      "mint": {
+        "mint": "1ov8DHFCY7TsrDM62wUreWRQQ5CC79m1z6PiEsRsGGm",
+        "program": "token",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "GETPAID",
+    "pool": "9gWp5qy2Xc2XaBZNk5NVfczjMjKdGbfPmuKgPrDKSMUa",
+    "inputs": {
+      "pool": {
+        "address": "9gWp5qy2Xc2XaBZNk5NVfczjMjKdGbfPmuKgPrDKSMUa",
+        "dex": "pump-fun",
+        "createdAtMs": 1796625526000,
+        "reserveUsd": 20619.5695,
+        "volume24hUsd": 783.3120653485,
+        "h1": {
+          "buys": 85,
+          "sells": 63,
+          "buyers": 16,
+          "sellers": 16
+        }
+      },
+      "mint": {
+        "mint": "3XqwedYSF3ixgE4huBhUHubCJTHdzqYKuKtdAKpmpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "PIKA",
+    "pool": "s6TwjUqxVDK6cTFjS2D5ehimogRg492MCyPH3AYjtMx",
+    "inputs": {
+      "pool": {
+        "address": "s6TwjUqxVDK6cTFjS2D5ehimogRg492MCyPH3AYjtMx",
+        "dex": "pump-fun",
+        "createdAtMs": 1796625448000,
+        "reserveUsd": 7918.0453,
+        "volume24hUsd": 541.2688672849,
+        "h1": {
+          "buys": 23,
+          "sells": 14,
+          "buyers": 6,
+          "sellers": 6
+        }
+      },
+      "mint": {
+        "mint": "F2nBfvdsWUqd7LkLG4EsMGmYSumEEPSeaGyFPDhhpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0.86,
+      "holders": null,
+      "nowMs": 1796627083384
+    },
+    "verdict": "danger"
+  },
+  {
+    "symbol": "PumpFrog",
+    "pool": "4jMyuPXzdcK9y2h3RZVNYLvyqvE1RighzCsbwQYVt6NR",
+    "inputs": {
+      "pool": {
+        "address": "4jMyuPXzdcK9y2h3RZVNYLvyqvE1RighzCsbwQYVt6NR",
+        "dex": "pumpswap",
+        "createdAtMs": 1796609500000,
+        "reserveUsd": 85749.1957,
+        "volume24hUsd": 1134499.07510403,
+        "h1": {
+          "buys": 12032,
+          "sells": 8295,
+          "buyers": 2853,
+          "sellers": 1742
+        }
+      },
+      "mint": {
+        "mint": "ATSgEAfycVBsUFTZ4ncryqnpphh6WckJnywc8fEKpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 20.2729,
+        "maxPct": 2.0609,
+        "removed": [
+          {
+            "address": "4jMyuPXzdcK9y2h3RZVNYLvyqvE1RighzCsbwQYVt6NR",
+            "label": "LP",
+            "pct": 3.1076
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "SATINU",
+    "pool": "EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k",
+    "inputs": {
+      "pool": {
+        "address": "EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k",
+        "dex": "pumpswap",
+        "createdAtMs": 1796618864000,
+        "reserveUsd": 50219.9545,
+        "volume24hUsd": 1121174.94288221,
+        "h1": {
+          "buys": 12703,
+          "sells": 4254,
+          "buyers": 3007,
+          "sellers": 541
+        }
+      },
+      "mint": {
+        "mint": "wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 15.628499999999999,
+        "maxPct": 1.5674,
+        "removed": [
+          {
+            "address": "EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k",
+            "label": "LP",
+            "pct": 4.795
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "BITCOINER",
+    "pool": "GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn",
+    "inputs": {
+      "pool": {
+        "address": "GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn",
+        "dex": "pumpswap",
+        "createdAtMs": 1796605425000,
+        "reserveUsd": 43107.9314,
+        "volume24hUsd": 3581052.66567454,
+        "h1": {
+          "buys": 610,
+          "sells": 392,
+          "buyers": 281,
+          "sellers": 277
+        }
+      },
+      "mint": {
+        "mint": "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": null,
+      "holders": {
+        "top10Pct": 18.278999999999996,
+        "maxPct": 4.9559,
+        "removed": [
+          {
+            "address": "GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn",
+            "label": "LP",
+            "pct": 10.3829
+          },
+          {
+            "address": "2st3wQaVcXLJy6vXKK1iyLQSawC98FoALuJVSkLbHNyo",
+            "label": "LP",
+            "pct": 1.5495
+          },
+          {
+            "address": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+            "label": "Pool Authority",
+            "pct": 1.0114
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "arc",
+    "pool": "J3b6dvheS2Y1cbMtVz5TCWXNegSjJDbUKxdUVDPoqmS7",
+    "inputs": {
+      "pool": {
+        "address": "J3b6dvheS2Y1cbMtVz5TCWXNegSjJDbUKxdUVDPoqmS7",
+        "dex": "raydium",
+        "createdAtMs": 1777593600000,
+        "reserveUsd": 2370121.6443,
+        "volume24hUsd": 457616.599449662,
+        "h1": {
+          "buys": 250,
+          "sells": 189,
+          "buyers": 8,
+          "sellers": 13
+        }
+      },
+      "mint": {
+        "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+        "program": "token",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 65.3379,
+        "maxPct": 17.5763,
+        "removed": [
+          {
+            "address": "DW2QC5ychRKmA3YpY6eWetxt1YdMK8hir3vNjNjRW6i9",
+            "label": "LP",
+            "pct": 14.404
+          },
+          {
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "pct": 4.1801
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "danger"
+  },
+  {
+    "symbol": "pippin",
+    "pool": "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
+    "inputs": {
+      "pool": {
+        "address": "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
+        "dex": "raydium",
+        "createdAtMs": 1777593605000,
+        "reserveUsd": 2357913.932,
+        "volume24hUsd": 886696.581114464,
+        "h1": {
+          "buys": 70,
+          "sells": 180,
+          "buyers": 9,
+          "sellers": 11
+        }
+      },
+      "mint": {
+        "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+        "program": "token",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 59.299299999999995,
+        "maxPct": 26.5227,
+        "removed": [
+          {
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "pct": 11.6124
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "danger"
+  },
+  {
+    "symbol": "BRUH",
+    "pool": "EhPzeSdXTyMvWZ1iy5NT3LrNjY1xbC1KGqSpL1kqNYiv",
+    "inputs": {
+      "pool": {
+        "address": "EhPzeSdXTyMvWZ1iy5NT3LrNjY1xbC1KGqSpL1kqNYiv",
+        "dex": "pumpswap",
+        "createdAtMs": 1794025843000,
+        "reserveUsd": 36740.4733,
+        "volume24hUsd": 346939.405217909,
+        "h1": {
+          "buys": 25,
+          "sells": 39,
+          "buyers": 25,
+          "sellers": 30
+        }
+      },
+      "mint": {
+        "mint": "PgFtGGquvnv2zEkjG2N2QPvBTBrafuExGYEqahRpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 5.149000000000001,
+        "maxPct": 0.9576,
+        "removed": [
+          {
+            "address": "EhPzeSdXTyMvWZ1iy5NT3LrNjY1xbC1KGqSpL1kqNYiv",
+            "label": "LP",
+            "pct": 8.9546
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "QBTC",
+    "pool": "8XCYgR5xjribxgmvmLeGD6xtKXwLHfVE9A9bYcJSQUHa",
+    "inputs": {
+      "pool": {
+        "address": "8XCYgR5xjribxgmvmLeGD6xtKXwLHfVE9A9bYcJSQUHa",
+        "dex": "pumpswap",
+        "createdAtMs": 1796575662000,
+        "reserveUsd": 24718.8073,
+        "volume24hUsd": 285243.763341537,
+        "h1": {
+          "buys": 95,
+          "sells": 53,
+          "buyers": 72,
+          "sellers": 49
+        }
+      },
+      "mint": {
+        "mint": "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0.12,
+      "holders": {
+        "top10Pct": 21.1623,
+        "maxPct": 3.3033,
+        "removed": [
+          {
+            "address": "8XCYgR5xjribxgmvmLeGD6xtKXwLHfVE9A9bYcJSQUHa",
+            "label": "LP",
+            "pct": 8.7172
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "q/acc",
+    "pool": "2EMkvytHzY1ixK3A2WFqzpQQjPVz9CV8EwbpixoYADiW",
+    "inputs": {
+      "pool": {
+        "address": "2EMkvytHzY1ixK3A2WFqzpQQjPVz9CV8EwbpixoYADiW",
+        "dex": "pumpswap",
+        "createdAtMs": 1796283625000,
+        "reserveUsd": 7485.0378,
+        "volume24hUsd": 47632.7028438103,
+        "h1": {
+          "buys": 30,
+          "sells": 16,
+          "buyers": 26,
+          "sellers": 15
+        }
+      },
+      "mint": {
+        "mint": "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 21.429299999999998,
+        "maxPct": 3.209,
+        "removed": [
+          {
+            "address": "2EMkvytHzY1ixK3A2WFqzpQQjPVz9CV8EwbpixoYADiW",
+            "label": "LP",
+            "pct": 32.1841
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "caution"
+  },
+  {
+    "symbol": "WBTC",
+    "pool": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+    "inputs": {
+      "pool": {
+        "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+        "dex": "orca",
+        "createdAtMs": 1777593602000,
+        "reserveUsd": 1310951.728,
+        "volume24hUsd": 11548465.6844335,
+        "h1": {
+          "buys": 798,
+          "sells": 790,
+          "buyers": 418,
+          "sellers": 427
+        }
+      },
+      "mint": {
+        "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "program": "token",
+        "mintAuthority": "BCD75RNBHrJJpW4dXVagL5mPjzRLnVZq4YirJdjEYMV7",
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 62.35620000000001,
+        "maxPct": 55.9207,
+        "removed": [
+          {
+            "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+            "label": "LP",
+            "pct": 0.6128
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "danger"
+  },
+  {
+    "symbol": "LAURA",
+    "pool": "bFFhKc4dHsiBBzgC4NkGWoWvmTQBJkq2NXTFS73PAHN",
+    "inputs": {
+      "pool": {
+        "address": "bFFhKc4dHsiBBzgC4NkGWoWvmTQBJkq2NXTFS73PAHN",
+        "dex": "pumpswap",
+        "createdAtMs": 1796604346000,
+        "reserveUsd": 140715.176,
+        "volume24hUsd": 2204503.78528294,
+        "h1": {
+          "buys": 7501,
+          "sells": 3120,
+          "buyers": 2259,
+          "sellers": 711
+        }
+      },
+      "mint": {
+        "mint": "HaPNBJRytrx27CxZAppiFPbP5JAHzSXHAXfiHKhhpump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 21.0081,
+        "maxPct": 2.1021,
+        "removed": []
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "Singularity",
+    "pool": "58XqWPXDGp3GfU9DAFxs8C1GJwTLdHdQhJRofAF5yWTV",
+    "inputs": {
+      "pool": {
+        "address": "58XqWPXDGp3GfU9DAFxs8C1GJwTLdHdQhJRofAF5yWTV",
+        "dex": "pumpswap",
+        "createdAtMs": 1795205185000,
+        "reserveUsd": 14611.2565,
+        "volume24hUsd": 9342.1248016447,
+        "h1": {
+          "buys": 20,
+          "sells": 20,
+          "buyers": 11,
+          "sellers": 10
+        }
+      },
+      "mint": {
+        "mint": "7R4MP6VX7n3RMNhL9zsk5Zu5ibZvwq8npUYnRq7epump",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 21.020899999999997,
+        "maxPct": 5.5005,
+        "removed": [
+          {
+            "address": "58XqWPXDGp3GfU9DAFxs8C1GJwTLdHdQhJRofAF5yWTV",
+            "label": "LP",
+            "pct": 27.2614
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "QI",
+    "pool": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+    "inputs": {
+      "pool": {
+        "address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+        "dex": "pumpswap",
+        "createdAtMs": 1791521287000,
+        "reserveUsd": 101279.1441,
+        "volume24hUsd": 529417.093452001,
+        "h1": {
+          "buys": 75,
+          "sells": 100,
+          "buyers": 65,
+          "sellers": 85
+        }
+      },
+      "mint": {
+        "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+        "program": "token-2022",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 19.253899999999998,
+        "maxPct": 3.5341,
+        "removed": [
+          {
+            "address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+            "label": "LP",
+            "pct": 6.5617
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "safe"
+  },
+  {
+    "symbol": "AVA",
+    "pool": "GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k",
+    "inputs": {
+      "pool": {
+        "address": "GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k",
+        "dex": "raydium",
+        "createdAtMs": 1731524625000,
+        "reserveUsd": 1024089.1314,
+        "volume24hUsd": 10016939.9427351,
+        "h1": {
+          "buys": 301,
+          "sells": 291,
+          "buyers": 29,
+          "sellers": 44
+        }
+      },
+      "mint": {
+        "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+        "program": "token",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "transferFeeBps": null,
+        "permanentDelegate": null,
+        "transferHook": null
+      },
+      "honeypot": null,
+      "developerPct": 0,
+      "holders": {
+        "top10Pct": 72.1409,
+        "maxPct": 17.3924,
+        "removed": [
+          {
+            "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+            "label": "LP",
+            "pct": 5.7934
+          }
+        ]
+      },
+      "nowMs": 1796627083384
+    },
+    "verdict": "danger"
+  }
+]

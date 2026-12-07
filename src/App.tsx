@@ -1,0 +1,20 @@
+import { useEffect, useState } from "react";
+import { Feed } from "./pages/Feed.tsx";
+import { Pool } from "./pages/Pool.tsx";
+
+export const navigate = (to: string) => {
+  history.pushState(null, "", to);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  window.scrollTo(0, 0);
+};
+
+export default function App() {
+  const [path, setPath] = useState(location.pathname);
+  useEffect(() => {
+    const on = () => setPath(location.pathname);
+    window.addEventListener("popstate", on);
+    return () => window.removeEventListener("popstate", on);
+  }, []);
+  const pool = path.match(/^\/pool\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
+  return pool ? <Pool address={pool[1]} /> : <Feed />;
+}
