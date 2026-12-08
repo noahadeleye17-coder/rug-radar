@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { isReady, scoringLimit, shouldWait, toCandidate } from "../server/agent.ts";
 import { grade, outcomeOf } from "../server/grade.ts";
+import { isOnCurve } from "../server/curve.ts";
 import { combine, holderConcentration, score, type Check, type ScoreInputs } from "../server/score.ts";
 import { parseMint, TOKEN_2022_PROGRAM, TOKEN_PROGRAM } from "../server/solana.ts";
 
@@ -92,16 +93,39 @@ describe("combine", () => {
   });
 });
 
+// Real addresses from CoinGecko top_holders on Dec 8: three people's wallets and a PumpSwap pool (a PDA).
+const W1 = "A74khZmoS528atu18bv3YJsvbFLgKWXBfxLXFohfsLgh";
+const W2 = "9UnZnrFJ1CXCmCorgGU9NvYkX5np1h4v4ympx3Nrdw3v";
+const W3 = "2s53435AHPb9YcoGqjvWyE1yoFTwzNsX5YmchTChbo11";
+const OTHER_POOL = "8zPeAq7JbpSn6GpdTvehVZmecyb9T4KstQP2B9abKG7L";
+
+describe("isOnCurve", () => {
+  it("tells people's wallets from program-derived addresses", () => {
+    for (const w of [W1, W2, W3, "5S9PWH544QoSS2unbg1gm9zXZnk7yzfeSkdx6mGai3ro"]) expect(isOnCurve(w)).toBe(true);
+    for (const pda of [OTHER_POOL, "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", "GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL", "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC"])
+      expect(isOnCurve(pda)).toBe(false);
+  });
+  it("rejects strings that aren't 32-byte addresses", () => {
+    expect(isOnCurve("abc")).toBe(false);
+    expect(isOnCurve("0OIl")).toBe(false);
+  });
+});
+
 describe("holderConcentration", () => {
   const h = (rank: number, address: string, pct: number, label: string | null = null) => ({ rank, address, label, amount: "0", percentage: String(pct), value: null });
   it("removes the pool, labelled LP accounts and known pool authorities", () => {
     const r = holderConcentration(
-      [h(1, POOL, 38, "LP"), h(2, "GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL", 10), h(3, "a", 3.4), h(4, "b", 3), h(5, "c", 2.9)],
+      [h(1, POOL, 38, "LP"), h(2, "GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL", 10), h(3, W1, 3.4), h(4, W2, 3), h(5, W3, 2.9)],
       POOL,
     )!;
     expect(r.removed.map((x) => x.pct)).toEqual([38, 10]);
     expect(r.maxPct).toBe(3.4);
     expect(r.top10Pct).toBeCloseTo(9.3);
+  });
+  it("removes any unlabelled program-controlled account, such as another pool of the same token", () => {
+    const r = holderConcentration([h(1, OTHER_POOL, 99), h(2, W1, 0.3), h(3, W2, 0.2)], POOL)!;
+    expect(r.removed.map((x) => x.address)).toEqual([OTHER_POOL]);
+    expect(r.maxPct).toBe(0.3);
   });
   it("returns null when there's nothing left to judge", () => {
     expect(holderConcentration([], POOL)).toBeNull();

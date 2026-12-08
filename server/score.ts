@@ -3,6 +3,7 @@
 
 import type { MintFacts } from "./solana.ts";
 import type { TopHolder } from "./coingecko.ts";
+import { isOnCurve } from "./curve.ts";
 
 export const SCORING_VERSION = "v1";
 
@@ -90,6 +91,8 @@ export function fmtAge(ms: number) {
  * Accounts that hold supply for the pool rather than for a person. Checked against real top_holders data on Dec 7:
  * pump.fun and PumpSwap pools appear as the pool address labelled "LP"; Raydium and Meteora vaults appear
  * under the program's pool authority, unlabelled.
+ * Anything else a program controls (a PDA: bonding curves, launchpad escrows, other pools of the same token)
+ * is caught by the off-curve test in curve.ts, since no person can hold the key to it.
  */
 export const POOL_AUTHORITIES = new Set([
   "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1", // Raydium AMM v4 authority
@@ -108,7 +111,7 @@ export function holderConcentration(holders: TopHolder[], poolAddress: string, p
   for (const h of [...holders].sort((a, b) => a.rank - b.rank)) {
     const pct = Number(h.percentage);
     if (!Number.isFinite(pct)) continue;
-    if (pools.has(h.address) || POOL_AUTHORITIES.has(h.address) || (h.label && POOL_LABEL.test(h.label))) {
+    if (pools.has(h.address) || POOL_AUTHORITIES.has(h.address) || (h.label && POOL_LABEL.test(h.label)) || !isOnCurve(h.address)) {
       removed.push({ address: h.address, label: h.label, pct });
     } else kept.push(pct);
   }
