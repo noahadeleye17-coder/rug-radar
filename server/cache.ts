@@ -1,7 +1,7 @@
 // Small cache interface so the same code runs against the database in functions and in memory in tests.
 
-import type { CoinGecko } from "./coingecko.ts";
-import type { Candle } from "./tokens.ts";
+import type { CoinGecko } from "./coingecko.js";
+import type { Candle } from "./tokens.js";
 
 const HOUR_MS = 3_600_000;
 

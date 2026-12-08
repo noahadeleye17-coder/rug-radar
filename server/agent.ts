@@ -1,12 +1,12 @@
 // The Rug Radar agent: find new pools -> gather data -> score in code -> store the call -> grade old calls.
 // One run is triggered every 5 minutes. See PLAN.md section 6 for the call budget.
 
-import { num, type CoinGecko, type JsonApiList, type PoolAttributes } from "./coingecko.ts";
-import { q } from "./db.ts";
-import { grade, HORIZON_MS, type Horizon, type Snapshot } from "./grade.ts";
-import { holderConcentration, score, type ScoreInputs, type ScoreResult, type Verdict } from "./score.ts";
-import { getMintFacts, type MintFacts } from "./solana.ts";
-import { MAJORS, safeName } from "./tokens.ts";
+import { num, type CoinGecko, type JsonApiList, type PoolAttributes } from "./coingecko.js";
+import { q } from "./db.js";
+import { grade, HORIZON_MS, type Horizon, type Snapshot } from "./grade.js";
+import { holderConcentration, score, type ScoreInputs, type ScoreResult, type Verdict } from "./score.js";
+import { getMintFacts, type MintFacts } from "./solana.js";
+import { MAJORS, safeName } from "./tokens.js";
 
 /** CoinGecko holder data shows up at about an hour old (checked Dec 7), so calls are made from 45 minutes on. */
 export const MIN_AGE_MS = 45 * 60_000;

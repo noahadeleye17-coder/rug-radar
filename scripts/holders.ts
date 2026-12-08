@@ -12,6 +12,7 @@ for (const p of pools.data) {
   if (!c) continue;
   console.log(`\n${c.symbol} ${c.dex} pool ${c.pool} token ${c.token}`);
   const res = await cg.topHolders(c.token, 20);
+  if (Array.isArray(res.data)) { console.log("  no holder data yet"); continue; }
   for (const h of res.data.attributes.holders.slice(0, 6))
     console.log(String(h.rank).padStart(3), h.address, Number(h.percentage).toFixed(2).padStart(6), isOnCurve(h.address) ? "wallet" : "PDA   ", h.label ?? "", h.address === c.pool ? "<= this pool" : "");
 }

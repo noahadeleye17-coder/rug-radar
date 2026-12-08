@@ -1,11 +1,9 @@
-import type { Config } from "@netlify/functions";
-import { q } from "../../server/db.ts";
-import { json } from "../../server/http.ts";
+import { q } from "../server/db.js";
+import { json } from "../server/http.js";
 
-// The live feed: newest calls first, optionally filtered by verdict.
-export default async (req: Request) => {
-  const url = new URL(req.url);
-  const v = url.searchParams.get("verdict");
+// GET /api/verdicts?verdict= : the live feed, newest calls first, optionally filtered by verdict.
+export async function GET(req: Request) {
+  const v = new URL(req.url).searchParams.get("verdict");
   const verdict = v === "safe" || v === "caution" || v === "danger" ? v : null;
   const rows = await q(
     `select v.id, v.pool, v.token, v.symbol, v.verdict, v.risk_points, v.scored_at, v.scoring_version,
@@ -21,7 +19,5 @@ export default async (req: Request) => {
             (select count(*)::int from verdicts where is_call and scored_at > now() - interval '24 hours') as scored_24h,
             (select count(*)::int from verdicts where is_call) as total`,
   );
-  return json({ verdicts: rows, agent: stats }, 200, { "cache-control": "public, max-age=30" });
-};
-
-export const config: Config = { path: "/api/verdicts" };
+  return json({ verdicts: rows, agent: stats }, 200, { "cache-control": "public, s-maxage=30, stale-while-revalidate=60" });
+}

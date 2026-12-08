@@ -1,12 +1,11 @@
-import type { Config } from "@netlify/functions";
-import { runAgent } from "../../server/agent.ts";
-import { createCoinGecko } from "../../server/coingecko.ts";
-import { addUsage, q, usageToday } from "../../server/db.ts";
-import { isInternal } from "../../server/http.ts";
+// One agent run with its lock and bookkeeping. Called every 5 minutes by the GitHub Actions schedule.
 
-// One agent run. A run that started under 16 minutes ago and hasn't finished holds the lock.
-export default async (req: Request) => {
-  if (!isInternal(req)) return new Response("Forbidden", { status: 403 });
+import { runAgent } from "./agent.js";
+import { createCoinGecko } from "./coingecko.js";
+import { addUsage, q, usageToday } from "./db.js";
+
+/** A run that started under 16 minutes ago and hasn't finished holds the lock. */
+export async function agentRun() {
   const lock = await q<{ id: string }>(
     `insert into agent_runs (started_at) select now()
      where not exists (select 1 from agent_runs where finished_at is null and started_at > now() - interval '16 minutes')
@@ -23,10 +22,8 @@ export default async (req: Request) => {
     console.log("agent run", { ...r, calls: cg.stats.calls });
   } catch (e) {
     await q(`update agent_runs set finished_at = now(), calls = $2, error = $3 where id = $1`, [id, cg.stats.calls, (e as Error).message.slice(0, 500)]);
-    console.log("agent run failed:", (e as Error).message);
+    throw e;
   } finally {
     await addUsage("agent", cg.stats.calls);
   }
-};
-
-export const config: Config = { path: "/api/internal/agent", background: true };
+}

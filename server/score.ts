@@ -1,9 +1,9 @@
 // Rug Radar scoring. Pure functions, no I/O: every number in a verdict is computed here, never by the AI.
 // Each check returns pass / warn / fail / unknown with the exact value and threshold it used.
 
-import type { MintFacts } from "./solana.ts";
-import type { TopHolder } from "./coingecko.ts";
-import { isOnCurve } from "./curve.ts";
+import type { MintFacts } from "./solana.js";
+import type { TopHolder } from "./coingecko.js";
+import { isOnCurve } from "./curve.js";
 
 export const SCORING_VERSION = "v1";
 

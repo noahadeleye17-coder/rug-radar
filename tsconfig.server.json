@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["server", "netlify/functions", "scripts", "test"]
+  "include": ["server", "api", "scripts", "test"]
 }

@@ -1,6 +1,6 @@
 // Grading a call 24 hours and 7 days later. Pure: the agent fetches the pool again and passes the numbers in.
 
-import type { Verdict } from "./score.ts";
+import type { Verdict } from "./score.js";
 
 export type Horizon = "24h" | "7d";
 export type Outcome = "rugged" | "survived" | "mixed";

@@ -1,7 +1,7 @@
 // Survival Watch emails through Resend. Plain, short, no financial advice.
 
 import { Resend } from "resend";
-import type { Holding } from "./watch.ts";
+import type { Holding } from "./watch.js";
 
 const FROM = () => process.env.RESEND_FROM || "Long Tail Wrapped <onboarding@resend.dev>";
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);

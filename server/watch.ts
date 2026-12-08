@@ -1,10 +1,10 @@
 // Survival Watch run for one wallet: what it still holds -> pool signals -> Healthy / Weakening / Dying.
 // Calls: 1 for balances, then per held token 1 for its pools and 1 for daily candles (both cached).
 
-import { num, type CoinGecko, type PoolAttributes } from "./coingecko.ts";
-import { fetchCandles, type Cache } from "./cache.ts";
-import { MAJORS, safeName, type Candle } from "./tokens.ts";
-import { scoreHolding, type WatchSignals, type WatchStatus } from "./watch-score.ts";
+import { num, type CoinGecko, type PoolAttributes } from "./coingecko.js";
+import { fetchCandles, type Cache } from "./cache.js";
+import { MAJORS, safeName, type Candle } from "./tokens.js";
+import { scoreHolding, type WatchSignals, type WatchStatus } from "./watch-score.js";
 
 export const MAX_HOLDINGS = 25;
 const HOUR_MS = 3600_000;

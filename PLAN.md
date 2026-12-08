@@ -10,6 +10,12 @@ Dec 16, 12:59am WAT (Dec 15, 23:59 UTC).
 
 ---
 
+> **Hosting changed on Dec 8.** The Netlify account ran out of Free plan credits on Dec 7 (resets Dec 24, after the
+> deadline), so Rug Radar moved: **Supabase** Postgres for the database (`db/migrations/`, row level security on every
+> table), **GitHub Actions** running `scripts/agent.ts` every 5 minutes, and **Vercel** for the site and the `api/`
+> routes. Netlify mentions below are historical. The AI explanation now needs its own `ANTHROPIC_API_KEY`, since the
+> Netlify AI Gateway is gone. Wallet watch and sign-in endpoints get re-added on Vercel on Dec 11.
+
 ## 1. What we checked before writing this (live API, Dec 6)
 
 These numbers come from real calls with our key, not from the docs.

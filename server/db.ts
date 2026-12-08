@@ -1,13 +1,26 @@
-// Netlify Database (Postgres) access. Uses the pg-compatible pool so queries are plain parameterised SQL.
+// Postgres access (Supabase). Plain parameterised SQL through one small pool per process.
+// DATABASE_URL should be Supabase's transaction pooler string (port 6543) for serverless functions.
 
-import { getDatabase } from "@netlify/database";
-import type { Cache } from "./cache.ts";
+import pg from "pg";
+import type { Cache } from "./cache.js";
 
-let db: ReturnType<typeof getDatabase> | null = null;
-const conn = () => (db ??= getDatabase());
+let pool: pg.Pool | null = null;
+const conn = () => {
+  if (pool) return pool;
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) throw new Error("DATABASE_URL is not set");
+  pool = new pg.Pool({ connectionString, max: 3, ssl: { rejectUnauthorized: false }, idleTimeoutMillis: 10_000 });
+  return pool;
+};
+
+/** Closes the pool so a script can exit. */
+export async function closeDb() {
+  await pool?.end();
+  pool = null;
+}
 
 export async function q<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {
-  const res = await conn().pool.query(text, params as never[]);
+  const res = await conn().query(text, params);
   return res.rows as T[];
 }
 

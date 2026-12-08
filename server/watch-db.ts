@@ -1,10 +1,10 @@
 // Runs Survival Watch for one wallet and stores the result. Shared by "check now" and the weekly job.
 
-import { createCoinGecko } from "./coingecko.ts";
-import { dbCache, q } from "./db.ts";
-import { sendAlertEmail } from "./email.ts";
-import { runWatch, type Holding } from "./watch.ts";
-import { gotWorse, type WatchStatus } from "./watch-score.ts";
+import { createCoinGecko } from "./coingecko.js";
+import { dbCache, q } from "./db.js";
+import { sendAlertEmail } from "./email.js";
+import { runWatch, type Holding } from "./watch.js";
+import { gotWorse, type WatchStatus } from "./watch-score.js";
 
 export interface WatcherRow {
   wallet: string;
