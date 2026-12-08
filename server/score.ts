@@ -77,7 +77,8 @@ export interface ScoreResult {
 
 export const fmtUsd = (x: number) => "$" + Math.round(x).toLocaleString("en-US");
 export const fmtPct = (x: number) => `${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10}%`;
-export const fmtX = (x: number) => `${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10}×`;
+/** Ratios over 1,000× only happen when a pool is nearly empty, so the exact figure means nothing. */
+export const fmtX = (x: number) => (x > 1000 ? "over 1,000×" : `${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10}×`);
 export function fmtAge(ms: number) {
   const min = Math.round(ms / 60_000);
   if (min < 60) return `${min} min`;
@@ -191,7 +192,7 @@ export function runChecks(i: ScoreInputs): Check[] {
   if (p.reserveUsd && p.reserveUsd > 0 && p.volume24hUsd !== null) {
     const r = p.volume24hUsd / p.reserveUsd;
     c.push({
-      key: "volumeToLiquidity", label: "Volume vs liquidity (24h)", value: Math.round(r * 100) / 100, display: fmtX(r),
+      key: "volumeToLiquidity", label: "Volume vs liquidity (24h)", value: Math.round(Math.min(r, 1000) * 100) / 100, display: fmtX(r),
       threshold: "pass at 0.1–10×, warn at 10–40× or under 0.1×, fail over 40×",
       result: r > 40 ? "fail" : r > 10 || r < 0.1 ? "warn" : "pass",
     });

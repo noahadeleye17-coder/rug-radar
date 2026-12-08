@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { isReady, scoringLimit, shouldWait, toCandidate } from "../server/agent.ts";
 import { grade, outcomeOf } from "../server/grade.ts";
 import { isOnCurve } from "../server/curve.ts";
-import { combine, holderConcentration, score, type Check, type ScoreInputs } from "../server/score.ts";
+import { combine, fmtX, holderConcentration, score, type Check, type ScoreInputs } from "../server/score.ts";
 import { parseMint, TOKEN_2022_PROGRAM, TOKEN_PROGRAM } from "../server/solana.ts";
 
 const NOW = Date.parse("2026-12-07T12:00:00Z");
@@ -108,6 +108,14 @@ describe("isOnCurve", () => {
   it("rejects strings that aren't 32-byte addresses", () => {
     expect(isOnCurve("abc")).toBe(false);
     expect(isOnCurve("0OIl")).toBe(false);
+  });
+});
+
+describe("fmtX", () => {
+  it("caps silly ratios from nearly empty pools", () => {
+    expect(fmtX(3.14)).toBe("3.1×");
+    expect(fmtX(64.4)).toBe("64×");
+    expect(fmtX(11289914018835)).toBe("over 1,000×");
   });
 });
 
