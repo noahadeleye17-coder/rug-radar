@@ -15,8 +15,15 @@ export const HOLDER_WAIT_MS = 3 * 3_600_000;
 /** Rug Radar is for new pools: trending pools of long-established tokens are skipped. */
 export const MAX_AGE_MS = 72 * 3_600_000;
 
-export const isReady = (c: { createdAtMs: number | null }, nowMs: number) =>
-  c.createdAtMs !== null && nowMs - c.createdAtMs >= MIN_AGE_MS && nowMs - c.createdAtMs <= MAX_AGE_MS;
+/**
+ * Pools under this much liquidity aren't scored, whichever list they came from. The new-pools list already
+ * filters on it; trending pools don't, and a pool that is already drained would be a free "correct" Danger call.
+ */
+export const MIN_RESERVE_USD = 5000;
+
+export const isReady = (c: { createdAtMs: number | null; reserveUsd: number | null }, nowMs: number) =>
+  c.createdAtMs !== null && nowMs - c.createdAtMs >= MIN_AGE_MS && nowMs - c.createdAtMs <= MAX_AGE_MS &&
+  c.reserveUsd !== null && c.reserveUsd >= MIN_RESERVE_USD;
 export const MAX_SCORED_PER_RUN = 10;
 /** Daily CoinGecko budget for the agent (PLAN.md section 6). */
 export const SLOW_AT = 10_000;
@@ -74,11 +81,11 @@ export function toCandidate(
 export async function discover(cg: CoinGecko): Promise<Candidate[]> {
   const pages = await Promise.all([
     cg.megafilter({
-      networks: "solana", pool_created_hour_min: 1, pool_created_hour_max: 6, reserve_in_usd_min: 5000, tx_count_min: 30,
+      networks: "solana", pool_created_hour_min: 1, pool_created_hour_max: 6, reserve_in_usd_min: MIN_RESERVE_USD, tx_count_min: 30,
       sort: "pool_created_at_desc", include: "base_token,quote_token,dex", page: 1,
     }).then((r) => ({ r, source: "new" as const })),
     cg.megafilter({
-      networks: "solana", pool_created_hour_min: 1, pool_created_hour_max: 6, reserve_in_usd_min: 5000, tx_count_min: 30,
+      networks: "solana", pool_created_hour_min: 1, pool_created_hour_max: 6, reserve_in_usd_min: MIN_RESERVE_USD, tx_count_min: 30,
       sort: "pool_created_at_desc", include: "base_token,quote_token,dex", page: 2,
     }).then((r) => ({ r, source: "new" as const })),
     cg.trendingPools("1h").then((r) => ({ r, source: "trending" as const })),

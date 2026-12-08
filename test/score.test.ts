@@ -199,9 +199,16 @@ describe("agent helpers", () => {
     expect(toCandidate(item(WSOL, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"))).toBeNull();
   });
   it("only scores pools between 45 minutes and 72 hours old", () => {
-    expect(isReady({ createdAtMs: NOW - 30 * 60_000 }, NOW)).toBe(false);
-    expect(isReady({ createdAtMs: NOW - 50 * 60_000 }, NOW)).toBe(true);
-    expect(isReady({ createdAtMs: NOW - 80 * 3_600_000 }, NOW)).toBe(false);
+    const r = 20_000;
+    expect(isReady({ createdAtMs: NOW - 30 * 60_000, reserveUsd: r }, NOW)).toBe(false);
+    expect(isReady({ createdAtMs: NOW - 50 * 60_000, reserveUsd: r }, NOW)).toBe(true);
+    expect(isReady({ createdAtMs: NOW - 80 * 3_600_000, reserveUsd: r }, NOW)).toBe(false);
+  });
+  it("skips pools under $5,000 of liquidity, such as drained trending pools", () => {
+    const age = NOW - 2 * 3_600_000;
+    expect(isReady({ createdAtMs: age, reserveUsd: 0.0000005 }, NOW)).toBe(false);
+    expect(isReady({ createdAtMs: age, reserveUsd: null }, NOW)).toBe(false);
+    expect(isReady({ createdAtMs: age, reserveUsd: 5000 }, NOW)).toBe(true);
   });
   it("waits for holder data on pools under 3 hours old", () => {
     const g = (ageMin: number, holders: ScoreInputs["holders"]) => ({ inputs: clean({ holders, pool: { ...clean().pool, createdAtMs: NOW - ageMin * 60_000 } }) });
