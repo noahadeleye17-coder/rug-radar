@@ -122,6 +122,14 @@ Every verdict stores `scoring_version` (starting at `v1`). **The thresholds are 
 start (end of Dec 8).** If we change them later, that's `v2`, and the track record shows each version
 separately. Otherwise we'd be tuning on answers we've already seen.
 
+**Frozen Dec 8 as `v1`.** Every threshold above is now fixed; any change becomes `v2` and is shown separately.
+Two fixes on Dec 8 changed which data goes into the checks, not the thresholds, and both landed before the first
+call in the Supabase database:
+- Holders whose address is off the ed25519 curve (program-derived addresses: pools, vaults, bonding curves,
+  launchpad escrows) are left out of checks 10–11. Nobody holds a key to them, so they aren't a person's holdings.
+- Pools under $5,000 of liquidity are never scored, whichever list they came from. One drained trending pool was
+  called before this; `/api/track-record` leaves out calls under the floor so it can't count as a free hit.
+
 **Checked Dec 7:** pump.fun and PumpSwap pools appear in `top_holders` as the pool address labelled "LP"; Raydium and
 Meteora vaults appear under the program's pool authority, unlabelled. Both are removed (`POOL_AUTHORITIES` in `server/score.ts`).
 Bonding-curve `reserve_in_usd` is real money in the curve, so check 5 applies to all pools.
