@@ -10,6 +10,8 @@ import { addUsage, q, usageToday } from "./db.js";
  * of the last one. So however often (or by whom) the trigger is called, the agent runs at most once per 4 minutes.
  */
 export async function agentRun(): Promise<"ran" | "skipped"> {
+  // before the lock: if this throws (no API key), no half-open run is left blocking the next 16 minutes
+  const cg = createCoinGecko({ apiKey: process.env.COINGECKO_API_KEY ?? "", perMinute: 200 });
   const lock = await q<{ id: string }>(
     `insert into agent_runs (started_at) select now()
      where not exists (select 1 from agent_runs where finished_at is null and started_at > now() - interval '16 minutes')
@@ -21,7 +23,6 @@ export async function agentRun(): Promise<"ran" | "skipped"> {
     return "skipped";
   }
   const id = lock[0].id;
-  const cg = createCoinGecko({ apiKey: process.env.COINGECKO_API_KEY ?? "", perMinute: 200 });
   try {
     const r = await runAgent(cg, await usageToday("agent"));
     await q(`update agent_runs set finished_at = now(), discovered = $2, scored = $3, graded = $4, calls = $5 where id = $1`, [
