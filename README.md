@@ -21,7 +21,7 @@ the result, so you can check the agent instead of trusting it.
         │  POST /api/agent
         ▼
  ┌──────────────────────────── one agent run (~8 s) ────────────────────────────┐
- │ 1. Discover   CoinGecko megafilter (pools 1–6 h old, $5k+ liquidity, 30+ txs) │
+ │ 1. Discover   CoinGecko megafilter: newest pools 1–6 h old and 3–6 h old     │
  │               + trending pools (1 h)                                          │
  │ 2. Filter     45 min – 72 h old, $5,000+ liquidity, not already called        │
  │ 3. Gather     token info + top 20 holders (CoinGecko)                         │
@@ -111,7 +111,7 @@ API. The client is [`server/coingecko.ts`](server/coingecko.ts).
 
 | Endpoint | Used for | Calls per run |
 |---|---|---|
-| `GET /onchain/pools/megafilter` | Discovery: new Solana pools 1–6 h old, $5k+ liquidity, 30+ transactions | 2 |
+| `GET /onchain/pools/megafilter` | Discovery: the newest Solana pools 1–6 h old, and the newest 3–6 h old (so pools put on hold for holder data come back), $5k+ liquidity, 30+ transactions | 2 |
 | `GET /onchain/networks/solana/trending_pools` | Discovery: pools trending in the last hour | 1 |
 | `GET /onchain/networks/solana/tokens/{address}/info` | Honeypot flag, developer holding %, mint/freeze cross-check | 1 per new pool |
 | `GET /onchain/networks/solana/tokens/{address}/top_holders` | Holder concentration (checks 10–11) | 1 per new pool |

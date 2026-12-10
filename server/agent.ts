@@ -84,9 +84,11 @@ export async function discover(cg: CoinGecko): Promise<Candidate[]> {
       networks: "solana", pool_created_hour_min: 1, pool_created_hour_max: 6, reserve_in_usd_min: MIN_RESERVE_USD, tx_count_min: 30,
       sort: "pool_created_at_desc", include: "base_token,quote_token,dex", page: 1,
     }).then((r) => ({ r, source: "new" as const })),
+    // So many pools launch that the newest 20 are all about an hour old. This second list brings pools back once
+    // they're past the holder-data wait, so a pool put on hold at 1 hour still gets called (checked Dec 10).
     cg.megafilter({
-      networks: "solana", pool_created_hour_min: 1, pool_created_hour_max: 6, reserve_in_usd_min: MIN_RESERVE_USD, tx_count_min: 30,
-      sort: "pool_created_at_desc", include: "base_token,quote_token,dex", page: 2,
+      networks: "solana", pool_created_hour_min: 3, pool_created_hour_max: 6, reserve_in_usd_min: MIN_RESERVE_USD, tx_count_min: 30,
+      sort: "pool_created_at_desc", include: "base_token,quote_token,dex", page: 1,
     }).then((r) => ({ r, source: "new" as const })),
     cg.trendingPools("1h").then((r) => ({ r, source: "trending" as const })),
   ].map((p) => p.catch(() => null)));
@@ -170,16 +172,25 @@ async function storeCall(g: Gathered) {
 }
 
 /** Pick new pools worth a call: old enough to judge, not a major, token not already called. */
+/** A pool put on hold for holder data isn't looked at again for this long, so runs don't spend calls on it. */
+export const RETRY_WAITING_MS = 30 * 60_000;
+const waitKey = (pool: string) => `wait:${pool}`;
+
 export async function pickNew(candidates: Candidate[], limit: number, nowMs = Date.now()): Promise<Candidate[]> {
   const ready = candidates.filter((c) => isReady(c, nowMs));
   if (!ready.length || limit <= 0) return [];
-  const called = new Set(
-    (await q<{ token: string }>(`select token from verdicts where is_call and token = any($1)`, [ready.map((c) => c.token)])).map((r) => r.token),
-  );
+  const [calledRows, waitingRows] = await Promise.all([
+    q<{ token: string }>(`select token from verdicts where is_call and token = any($1)`, [ready.map((c) => c.token)]),
+    q<{ key: string }>(`select key from token_cache where key = any($1) and fetched_at > now() - ($2::int * interval '1 millisecond')`, [
+      ready.map((c) => waitKey(c.pool)), RETRY_WAITING_MS,
+    ]),
+  ]);
+  const called = new Set(calledRows.map((r) => r.token));
+  const waiting = new Set(waitingRows.map((r) => r.key));
   const fresh: Candidate[] = [];
   const tokens = new Set<string>();
   for (const c of ready.sort((a, b) => (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0))) {
-    if (called.has(c.token) || tokens.has(c.token)) continue;
+    if (called.has(c.token) || tokens.has(c.token) || waiting.has(waitKey(c.pool))) continue;
     tokens.add(c.token);
     fresh.push(c);
   }
@@ -250,6 +261,13 @@ export async function runAgent(cg: CoinGecko, usedToday: number) {
   const gathered = await gatherAndScore(cg, picked, now);
   const scored = gathered.filter((g) => !shouldWait(g, now));
   for (const g of scored) await storeCall(g);
+  const held = gathered.filter((g) => shouldWait(g, now));
+  if (held.length)
+    await q(
+      `insert into token_cache (key, payload, fetched_at) select k, '{}'::jsonb, now() from unnest($1::text[]) as k
+       on conflict (key) do update set fetched_at = now()`,
+      [held.map((g) => waitKey(g.candidate.pool))],
+    );
   const graded = await gradeDue(cg).catch((e) => {
     console.log("grading failed:", (e as Error).message);
     return 0;
