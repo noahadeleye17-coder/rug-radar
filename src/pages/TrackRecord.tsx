@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge, Eyebrow, go, Shell } from "../components/Layout.tsx";
 import { getTrackRecord, type HorizonRecord, type Outcome, type Tally, type TrackRecord as Data, type Verdict, type VersionRecord } from "../lib/api.ts";
 import { ago } from "../lib/format.ts";
+import { RollingNumber } from "../components/obsidian/rolling-number";
 
 /** Below this many grades, a percentage would claim more than the data can show, so we give counts only. */
 const MIN_FOR_PCT = 20;
@@ -170,7 +171,7 @@ function Stat({ label, sub, value, big, tone = "text-text" }: { label: string; s
   return (
     <div className="card p-5">
       <div className="text-sm text-dim">{label}</div>
-      <div className={`num mt-2 text-4xl ${tone}`}>{big ?? value}</div>
+      <div className={`num mt-2 text-4xl ${tone}`}>{big ? <RollingNumber value={big} /> : value}</div>
       <div className="num mt-2 text-xs text-dim">{big ? value.replace(/ \(\d+%\)$/, "") : ""}{big && sub ? " · " : ""}{sub}</div>
     </div>
   );

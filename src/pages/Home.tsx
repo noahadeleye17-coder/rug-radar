@@ -4,6 +4,8 @@ import { Badge, Blip, Eyebrow, go, Shell } from "../components/Layout.tsx";
 import { getFeed, getPool, type Feed, type PoolCall, type Verdict } from "../lib/api.ts";
 import { EXPLAIN } from "../lib/explain.ts";
 import { ago, usd } from "../lib/format.ts";
+import { DiscoverButton } from "../components/obsidian/discover-button";
+import { RollingNumber } from "../components/obsidian/rolling-number";
 
 const FILTERS: { v: Verdict | null; label: string }[] = [
   { v: null, label: "All" },
@@ -68,8 +70,8 @@ export function Home() {
             and a week later.
           </p>
           <div className="rise mt-8 flex flex-wrap justify-center gap-3" style={{ "--d": "240ms" } as React.CSSProperties}>
-            <a href="#feed" className="rounded-full bg-lime px-6 py-3 font-semibold text-bg transition hover:brightness-110 active:scale-95">See live calls ↗</a>
-            <a href="#how" className="rounded-full bg-raised px-6 py-3 font-semibold ring-1 ring-line transition hover:bg-raised/70">How it works</a>
+            <DiscoverButton href="#feed" label="See live calls" />
+            <a href="#how" className="flex items-center rounded-full bg-raised px-6 py-3 font-semibold ring-1 ring-line transition hover:bg-raised/70">How it works</a>
           </div>
         </div>
 
@@ -94,7 +96,7 @@ export function Home() {
           { k: "13", l: "checks on every pool" },
         ].map((s) => (
           <div key={s.l} className="card p-5">
-            <div className="num text-2xl sm:text-3xl">{s.k}</div>
+            <div className="num text-2xl sm:text-3xl">{/^[\d,]+$/.test(s.k) ? <RollingNumber value={Number(s.k).toLocaleString("en-US")} /> : s.k}</div>
             <div className="mt-1 text-sm text-dim">{s.l}</div>
           </div>
         ))}
@@ -236,10 +238,7 @@ export function Home() {
               Every call is checked again after a day and a week, and compared with how often all new pools rug anyway.
               The misses are listed by name.
             </p>
-            <a href="/track-record" onClick={go("/track-record")}
-              className="mt-7 inline-block rounded-full bg-lime px-6 py-3 font-semibold text-bg transition hover:brightness-110 active:scale-95">
-              See the track record ↗
-            </a>
+            <DiscoverButton href="/track-record" onClick={go("/track-record")} label="See the track record" className="mt-7" />
           </div>
         </div>
       </section>
