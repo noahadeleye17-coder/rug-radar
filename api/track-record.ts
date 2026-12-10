@@ -12,15 +12,19 @@ export async function GET() {
     `select v.pool, v.symbol, v.verdict, v.scoring_version, v.scored_at, g.horizon, g.outcome, g.checked_at
      from grades g join verdicts v on v.id = g.verdict_id
      where v.is_call and ${floor}
-     order by v.scored_at`,
+     order by v.scored_at desc`,
   );
-  const [counts] = await q(
-    `select count(*)::int as calls,
+  // per scoring version: how many calls, and how many aren't old enough to grade yet
+  const counts = await q<{ scoring_version: string; calls: number; awaiting_24h: number; awaiting_7d: number; first_call: string; last_call: string }>(
+    `select v.scoring_version, count(*)::int as calls,
             count(*) filter (where v.scored_at > now() - interval '24 hours')::int as awaiting_24h,
             count(*) filter (where v.scored_at > now() - interval '7 days')::int as awaiting_7d,
-            min(v.scored_at) as first_call,
-            (select max(checked_at) from grades) as last_graded
-     from verdicts v where v.is_call and ${floor}`,
+            min(v.scored_at) as first_call, max(v.scored_at) as last_call
+     from verdicts v where v.is_call and ${floor}
+     group by v.scoring_version order by v.scoring_version`,
   );
-  return json({ ...counts, versions: trackRecord(rows) }, 200, { "cache-control": "public, s-maxage=60, stale-while-revalidate=300" });
+  const [{ last_graded }] = await q<{ last_graded: string | null }>(`select max(checked_at) as last_graded from grades`);
+  const graded = trackRecord(rows);
+  const versions = counts.map((c) => ({ ...c, horizons: graded.find((g) => g.scoring_version === c.scoring_version)?.horizons ?? [] }));
+  return json({ last_graded, versions }, 200, { "cache-control": "public, s-maxage=60, stale-while-revalidate=300" });
 }
