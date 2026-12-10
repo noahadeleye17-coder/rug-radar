@@ -12,4 +12,6 @@ export const EXPLAIN: Record<string, string> = {
   top10: "How much of the supply the 10 biggest wallets hold, not counting the pool itself. If a few wallets hold most of it, they can crash the price by selling.",
   topHolder: "The biggest single wallet's share, not counting the pool. One wallet with a big share can dump on everyone else.",
   developer: "How much the wallet that created the token still holds. A large share means the creator can sell into your buy.",
+  liquidityLock:
+    "When a pool is created, its LP tokens are a claim on the money in it. If they were burned, nobody can take that money out. If someone still holds them, they can withdraw the liquidity at any moment and leave holders unable to sell. Bonding-curve launchpads have no LP tokens at all.",
 };

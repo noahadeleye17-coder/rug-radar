@@ -130,6 +130,13 @@ call in the Supabase database:
 - Pools under $5,000 of liquidity are never scored, whichever list they came from. One drained trending pool was
   called before this; `/api/track-record` leaves out calls under the floor so it can't count as a free hit.
 
+**`v2` from Dec 10.** v1's first ~1,000 24-hour grades: base rate 80% rugged, Danger 86%, Safe 87%, so v1 didn't
+beat the base rate. Most Safe misses on PumpSwap lost nearly all their liquidity. Check 13 asks whether the
+liquidity can be pulled: the share of a PumpSwap pool's LP still in circulation (pool account + LP mint supply via
+RPC). Pass under 5%, warn 5–50%, hard fail over 50%. Bonding curves pass, other exchanges show "not checked" and
+don't count. Thresholds were set from how LP works, not tuned on graded outcomes. CoinGecko's
+`locked_liquidity_percentage` was rejected: it reads 0% for burned LP too.
+
 **Checked Dec 7:** pump.fun and PumpSwap pools appear in `top_holders` as the pool address labelled "LP"; Raydium and
 Meteora vaults appear under the program's pool authority, unlabelled. Both are removed (`POOL_AUTHORITIES` in `server/score.ts`).
 Bonding-curve `reserve_in_usd` is real money in the curve, so check 5 applies to all pools.

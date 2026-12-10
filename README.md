@@ -4,7 +4,7 @@
 
 Live: **https://rug-radar-murex.vercel.app** · Built for CoinGecko × Superteam **Long Tail** (AI Agents track)
 
-Every 5 minutes the agent finds pools created in the last few hours, runs 12 checks on each one, and publishes a
+Every 5 minutes the agent finds pools created in the last few hours, runs 13 checks on each one, and publishes a
 verdict: **Safe**, **Caution** or **Danger**. 24 hours and 7 days later it looks at the same pool again and records
 whether the call held up. Nothing is hidden: each pool page lists every check with its value, its threshold and
 the result, so you can check the agent instead of trusting it.
@@ -25,8 +25,8 @@ the result, so you can check the agent instead of trusting it.
  │               + trending pools (1 h)                                          │
  │ 2. Filter     45 min – 72 h old, $5,000+ liquidity, not already called        │
  │ 3. Gather     token info + top 20 holders (CoinGecko)                         │
- │               mint, freeze authority, Token-2022 extensions (Solana RPC)      │
- │ 4. Score      12 checks in code → Safe / Caution / Danger                     │
+ │               mint, freeze, Token-2022, PumpSwap LP state (Solana RPC)        │
+ │ 4. Score      13 checks in code → Safe / Caution / Danger                     │
  │ 5. Store      one call per pool, with every input, in Postgres                │
  │ 6. Grade      calls that are 24 h or 7 d old: fetch the pool again, record    │
  │               liquidity, price and volume, sort into rugged/survived/mixed    │
@@ -47,7 +47,7 @@ the result, so you can check the agent instead of trusting it.
   calls and stops scoring at 12,000. A run never starts within 4 minutes of the last one, so extra triggers are
   simply skipped.
 
-## The 12 checks (scoring `v1`, frozen Dec 8)
+## The 13 checks (scoring `v2`, from Dec 10)
 
 | # | Check | Source | Pass | Warn | Fail |
 |---|---|---|---|---|---|
@@ -63,15 +63,23 @@ the result, so you can check the agent instead of trusting it.
 | 10 | Top 10 holders' share | CoinGecko top holders | under 30% | 30–50% | over 50% |
 | 11 | Largest single holder | CoinGecko top holders | under 8% | 8–15% | over 15% |
 | 12 | Developer still holds | CoinGecko token info | under 5% | 5–10% | over 10% |
+| 13 | Liquidity can be pulled *(new in v2)* | Solana RPC | under 5% of LP tokens still in circulation (rest burned), or a bonding curve | 5–50% | over 50% (**hard fail**) |
+
+Check 13 reads the PumpSwap pool account and its LP mint straight from the chain. CoinGecko's
+`locked_liquidity_percentage` couldn't be used: it reports 0% both for pools whose LP was burned at graduation
+and for pools where a wallet still holds every LP token. Bonding-curve launchpads (pump.fun, Meteora DBC, bags.fm,
+LaunchLab, letsbonk) have no LP tokens, so they pass. On other exchanges the check shows "not checked" and doesn't
+count against the pool.
 
 **Verdict:**
 
 - **Danger:** a hard fail, 2 or more fails, or 1 fail with 2 or more warns.
-- **Caution:** 1 fail, 3 or more warns, or any check with no data.
+- **Caution:** 1 fail, 3 or more warns, or any check with no data (except check 13 on exchanges it doesn't cover).
 - **Safe:** everything else.
 
-The thresholds were frozen as `v1` before any call was graded. Any change becomes `v2` and is graded separately,
-so the track record is never tuned on answers already seen.
+Each version's thresholds are frozen before its calls are graded, and each version is graded separately, so the
+track record is never tuned on answers already seen. `v1` (checks 1–12) ran Dec 8–10; `v2` added check 13 on Dec 10.
+Every call stores the version it was made with.
 
 ## The track record
 
@@ -92,9 +100,9 @@ Live numbers: [`/api/track-record`](https://rug-radar-murex.vercel.app/api/track
 **What the first two days showed.** The base rate is brutal: about 4 in 5 new Solana pools we scored were dead or
 drained within 24 hours. Under `v1`, Safe calls rugged about as often as Danger calls, so `v1` does **not** beat
 the base rate yet. The misses point at a gap: most Safe pools that rugged lost almost all their liquidity within a
-day while their trading numbers still looked healthy, and none of the 12 checks looks at whether a pool's
-liquidity is locked. We publish this rather than hide it: a track record is only worth something if it's
-allowed to look bad.
+day while their trading numbers still looked healthy, and none of v1's 12 checks looked at whether a pool's
+liquidity could be pulled. That's what `v2` adds (check 13), and it's graded on its own from Dec 10. We publish
+this rather than hide it: a track record is only worth something if it's allowed to look bad.
 
 ## CoinGecko API usage
 
@@ -115,7 +123,9 @@ A typical run makes about 23 calls, so the agent stays around 7,000 a day at mos
 
 Mint authority, freeze authority and Token-2022 extensions (transfer fee, transfer hook, permanent delegate) are
 read straight from the chain with one `getMultipleAccounts` call (`jsonParsed`) for up to 100 mints
-([`server/solana.ts`](server/solana.ts)). The chain is the source of truth for those three checks; CoinGecko's
+([`server/solana.ts`](server/solana.ts)). For check 13, two more `getMultipleAccounts` calls read each PumpSwap
+pool account (LP mint and LP issued, at fixed byte offsets) and then the LP mints' supply. The withdrawable share
+is LP still in circulation divided by LP issued: LP that was burned no longer counts. The chain is the source of truth for those three checks; CoinGecko's
 values are stored alongside, and any disagreement is logged.
 
 ## Stack
@@ -156,12 +166,12 @@ npm test                            # scoring, grading and track record tests
 
 ```
 api/                 Vercel functions: agent, verdicts, pools/[address], track-record, health
-server/score.ts      the 12 checks and the verdict rules (pure, no I/O)
+server/score.ts      the 13 checks and the verdict rules (pure, no I/O)
 server/grade.ts      24 h / 7 d outcomes (pure)
 server/track.ts      track record and base rate (pure)
 server/agent.ts      discovery, gathering, storing calls, grading
 server/curve.ts      tells wallets from program-derived addresses
-server/solana.ts     mint facts from Solana RPC
+server/solana.ts     mint facts and PumpSwap LP state from Solana RPC
 server/coingecko.ts  CoinGecko client with rate limiting and retries
 src/                 the React site
 test/                unit tests, including 25 real pools saved on Dec 7

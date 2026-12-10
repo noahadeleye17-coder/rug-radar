@@ -4,7 +4,7 @@ import { isReady, scoringLimit, shouldWait, toCandidate } from "../server/agent.
 import { grade, outcomeOf } from "../server/grade.ts";
 import { isOnCurve } from "../server/curve.ts";
 import { combine, fmtX, holderConcentration, score, type Check, type ScoreInputs } from "../server/score.ts";
-import { parseMint, TOKEN_2022_PROGRAM, TOKEN_PROGRAM } from "../server/solana.ts";
+import { parseMint, parsePumpSwapPool, TOKEN_2022_PROGRAM, TOKEN_PROGRAM, withdrawablePct } from "../server/solana.ts";
 
 const NOW = Date.parse("2026-12-07T12:00:00Z");
 const POOL = "4jMyuPXzdcK9y2h3RZVNYLvyqvE1RighzCsbwQYVt6NR";
@@ -15,6 +15,7 @@ const clean = (over: Partial<ScoreInputs> = {}): ScoreInputs => ({
   honeypot: "no",
   developerPct: 0,
   holders: { top10Pct: 18, maxPct: 3, removed: [] },
+  lp: { lpMint: "L", creator: "C", lpIssued: "4193388282604", lpCirculating: "0", withdrawablePct: 0 },
   nowMs: NOW,
   ...over,
 });
@@ -24,7 +25,7 @@ describe("score", () => {
   it("calls a clean, established pool Safe", () => {
     const r = score(clean());
     expect(r.verdict).toBe("safe");
-    expect(r.checks).toHaveLength(12);
+    expect(r.checks).toHaveLength(13);
     expect(r.checks.every((c) => c.result === "pass")).toBe(true);
   });
 
@@ -116,6 +117,54 @@ describe("fmtX", () => {
     expect(fmtX(3.14)).toBe("3.1×");
     expect(fmtX(64.4)).toBe("64×");
     expect(fmtX(11289914018835)).toBe("over 1,000×");
+  });
+});
+
+describe("liquidity can be pulled (v2)", () => {
+  const withLp = (pct: number | null, dex = "pumpswap") =>
+    score(clean({ pool: { ...clean().pool, dex }, lp: pct === null ? null : { ...clean().lp!, withdrawablePct: pct } }));
+  const lock = (r: ReturnType<typeof score>) => check(r, "liquidityLock");
+  it("passes when the LP was burned", () => {
+    expect(lock(withLp(0)).display).toBe("no, LP burned");
+    expect(withLp(0).verdict).toBe("safe");
+  });
+  it("is Danger on its own when most LP can still be withdrawn", () => {
+    expect(lock(withLp(99.9)).result).toBe("fail");
+    expect(withLp(99.9).verdict).toBe("danger");
+  });
+  it("warns at 5–50%", () => {
+    expect(lock(withLp(5)).result).toBe("warn");
+    expect(lock(withLp(50)).result).toBe("warn");
+    expect(lock(withLp(4.9)).result).toBe("pass");
+  });
+  it("bonding curves pass: there are no LP tokens", () => {
+    expect(lock(withLp(null, "pump-fun")).result).toBe("pass");
+  });
+  it("other exchanges aren't checked, and that doesn't count against the pool", () => {
+    const r = withLp(null, "orca");
+    expect(lock(r).result).toBe("unknown");
+    expect(r.verdict).toBe("safe");
+  });
+  it("missing PumpSwap LP data keeps the pool out of Safe", () => {
+    expect(withLp(null).verdict).toBe("caution");
+  });
+});
+
+describe("PumpSwap pool accounts", () => {
+  const acc = JSON.parse(readFileSync(new URL("./fixtures/pumpswap-pool.json", import.meta.url), "utf8"));
+  it("reads the LP mint, issued LP and creator from a real pool", () => {
+    const p = parsePumpSwapPool(acc)!;
+    expect(p.lpIssued).toBe(4193388282604n);
+    expect(p.lpMint.length).toBeGreaterThanOrEqual(32);
+    expect(isOnCurve(p.creator)).toBe(false); // graduated pools are created by pump.fun's migration program
+  });
+  it("ignores accounts owned by another program", () => {
+    expect(parsePumpSwapPool({ ...acc, owner: TOKEN_PROGRAM })).toBeNull();
+  });
+  it("works out the withdrawable share", () => {
+    expect(withdrawablePct(4193388282604n, 0n)).toBe(0);
+    expect(withdrawablePct(12884098726725n, 12884098726625n)).toBeCloseTo(100, 2);
+    expect(withdrawablePct(0n, 0n)).toBeNull();
   });
 });
 
@@ -223,12 +272,21 @@ describe("agent helpers", () => {
 
 describe("real pools (saved by scripts/probe.ts on Dec 7)", () => {
   const fixtures = JSON.parse(readFileSync(new URL("./fixtures/pools.json", import.meta.url), "utf8")) as { symbol: string; inputs: ScoreInputs; verdict: string }[];
-  it("scores every saved pool the same way it was scored live", () => {
+  // the fixtures were saved under v1, before LP data existed
+  const RANK = { safe: 0, caution: 1, danger: 2 } as const;
+  it("scores saved non-PumpSwap pools exactly as v1 did", () => {
     expect(fixtures.length).toBeGreaterThan(10);
-    for (const f of fixtures) {
+    for (const f of fixtures.filter((f) => f.inputs.pool.dex !== "pumpswap")) {
       const r = score(f.inputs);
-      expect(r.checks).toHaveLength(12);
+      expect(r.checks).toHaveLength(13);
       expect(r.verdict, f.symbol).toBe(f.verdict);
+    }
+  });
+  it("never calls a saved PumpSwap pool safer than v1 did when LP data is missing", () => {
+    for (const f of fixtures.filter((f) => f.inputs.pool.dex === "pumpswap")) {
+      const r = score(f.inputs);
+      expect(RANK[r.verdict], f.symbol).toBeGreaterThanOrEqual(RANK[f.verdict as keyof typeof RANK]);
+      expect(r.verdict, f.symbol).not.toBe("safe");
     }
   });
 });

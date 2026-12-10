@@ -46,7 +46,7 @@ function Nav() {
         <div className="hidden items-center gap-1 md:flex">
           <a href="/#feed" className={link}>Live calls</a>
           <a href="/#how" className={link}>How it works</a>
-          <a href="/#checks" className={link}>The 12 checks</a>
+          <a href="/#checks" className={link}>The 13 checks</a>
         </div>
         <a href="/#feed" className="rounded-full bg-lime px-4 py-2 text-sm font-semibold text-bg transition hover:brightness-110 active:scale-95">
           See live calls ↗

@@ -1,11 +1,16 @@
 // Rug Radar scoring. Pure functions, no I/O: every number in a verdict is computed here, never by the AI.
 // Each check returns pass / warn / fail / unknown with the exact value and threshold it used.
 
-import type { MintFacts } from "./solana.js";
+import type { LpFacts, MintFacts } from "./solana.js";
 import type { TopHolder } from "./coingecko.js";
 import { isOnCurve } from "./curve.js";
 
-export const SCORING_VERSION = "v1";
+/**
+ * v1 (Dec 8): checks 1–12.
+ * v2 (Dec 10): adds check 13, whether the pool's liquidity can be pulled. v1's first 1,000 graded calls showed Safe
+ * pools rugging as often as Danger ones, mostly by losing their liquidity, which no v1 check looked at.
+ */
+export const SCORING_VERSION = "v2";
 
 export type CheckResult = "pass" | "warn" | "fail" | "unknown";
 export type Verdict = "safe" | "caution" | "danger";
@@ -22,6 +27,8 @@ export interface Check {
   result: CheckResult;
   /** hard fails make a pool Danger on their own */
   hard?: boolean;
+  /** an unknown result here doesn't count against the pool (we can't check it on this exchange yet) */
+  optional?: boolean;
 }
 
 export type CheckKey =
@@ -36,7 +43,8 @@ export type CheckKey =
   | "buysPerBuyer"
   | "top10"
   | "topHolder"
-  | "developer";
+  | "developer"
+  | "liquidityLock";
 
 export interface PoolInputs {
   address: string;
@@ -61,6 +69,8 @@ export interface ScoreInputs {
   honeypot: "yes" | "no" | null;
   developerPct: number | null;
   holders: HolderInputs | null;
+  /** PumpSwap LP state from Solana RPC (v2). Absent in inputs saved before v2. */
+  lp?: LpFacts | null;
   nowMs: number;
 }
 
@@ -252,7 +262,31 @@ export function runChecks(i: ScoreInputs): Check[] {
     });
   } else c.push(unknown("developer", "Developer still holds", "pass under 5%"));
 
+  // 13: can the liquidity be pulled? (v2)
+  c.push(liquidityLock(i));
+
   return c;
+}
+
+/** Launchpads where trading runs on a bonding curve: there are no LP tokens, so nobody can pull the liquidity. */
+export const BONDING_CURVES = new Set(["pump-fun", "meteora-dbc", "bags-fm", "raydium-launchlab", "letsbonk-fun"]);
+const LOCK_RULE = "pass under 5% of LP tokens still in circulation (the rest burned), warn at 5–50%, fail over 50%";
+
+function liquidityLock(i: ScoreInputs): Check {
+  const base = { key: "liquidityLock" as const, label: "Liquidity can be pulled", threshold: LOCK_RULE };
+  const dex = i.pool.dex ?? "";
+  if (BONDING_CURVES.has(dex))
+    return { ...base, value: "bonding curve", display: "no, bonding curve", threshold: "a bonding curve has no LP tokens to withdraw", result: "pass" };
+  if (dex === "pumpswap") {
+    const pct = i.lp?.withdrawablePct ?? null;
+    if (pct === null) return { ...base, value: null, display: "no data", result: "unknown", hard: true };
+    return {
+      ...base, value: Math.round(pct * 100) / 100, hard: true,
+      display: pct < 0.01 ? "no, LP burned" : `${fmtPct(pct)} of LP can be withdrawn`,
+      result: pct > 50 ? "fail" : pct >= 5 ? "warn" : "pass",
+    };
+  }
+  return { ...base, value: null, display: "not checked on this exchange", result: "unknown", optional: true };
 }
 
 // ---------- combining ----------
@@ -262,9 +296,9 @@ export function combine(checks: Check[]): { verdict: Verdict; riskPoints: number
   const fails = checks.filter((c) => c.result === "fail").length;
   const warns = checks.filter((c) => c.result === "warn").length;
   const holdersUnknown = checks.some((c) => (c.key === "top10" || c.key === "topHolder") && c.result === "unknown");
-  const anyUnknown = checks.some((c) => c.result === "unknown");
+  const anyUnknown = checks.some((c) => c.result === "unknown" && !c.optional);
   const riskPoints = checks.reduce(
-    (s, c) => s + (c.result === "fail" ? (c.hard ? 10 : 3) : c.result === "warn" || c.result === "unknown" ? 1 : 0),
+    (s, c) => s + (c.result === "fail" ? (c.hard ? 10 : 3) : c.result === "warn" || (c.result === "unknown" && !c.optional) ? 1 : 0),
     0,
   );
   let verdict: Verdict;

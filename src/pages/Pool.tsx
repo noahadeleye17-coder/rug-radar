@@ -82,7 +82,7 @@ export function Pool({ address }: { address: string }) {
 
           <section className="mt-14">
             <Eyebrow>Every number it used</Eyebrow>
-            <h2 className="h-section mt-3 text-3xl">The 12 checks, worst first</h2>
+            <h2 className="h-section mt-3 text-3xl">Every check, worst first</h2>
             <ul className="card mt-6 divide-y divide-line overflow-hidden">
               {worstFirst(v.checks).map((c) => (
                 <li key={c.key} className="px-5 py-4">

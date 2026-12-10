@@ -12,7 +12,7 @@ const FILTERS: { v: Verdict | null; label: string }[] = [
   { v: "safe", label: "Safe" },
 ];
 
-const CHECKS: { key: string; label: string; rule: string; source: "Solana" | "CoinGecko" }[] = [
+const CHECKS: { key: string; label: string; rule: string; source: "Solana" | "CoinGecko"; isNew?: boolean }[] = [
   { key: "mintAuthority", label: "Mint authority", rule: "Must be revoked", source: "Solana" },
   { key: "freezeAuthority", label: "Freeze authority", rule: "Must be revoked", source: "Solana" },
   { key: "token2022", label: "Token extensions", rule: "No permanent delegate or fee over 5%", source: "Solana" },
@@ -25,6 +25,7 @@ const CHECKS: { key: string; label: string; rule: string; source: "Solana" | "Co
   { key: "top10", label: "Top 10 holders", rule: "Over 50% of supply fails", source: "CoinGecko" },
   { key: "topHolder", label: "Largest holder", rule: "Over 15% of supply fails", source: "CoinGecko" },
   { key: "developer", label: "Developer holdings", rule: "Over 10% fails", source: "CoinGecko" },
+  { key: "liquidityLock", label: "Can the liquidity be pulled?", rule: "Over half the LP still withdrawable fails", source: "Solana", isNew: true },
 ];
 
 export function Home() {
@@ -63,7 +64,7 @@ export function Home() {
             Know if a new pool is a rug <span className="text-dim">before you buy.</span>
           </h1>
           <p className="rise mx-auto mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg" style={{ "--d": "160ms" } as React.CSSProperties}>
-            An agent scores new Solana pools on 12 checks, shows you every number it used, and grades its own calls a day
+            An agent scores new Solana pools on 13 checks, shows you every number it used, and grades its own calls a day
             and a week later.
           </p>
           <div className="rise mt-8 flex flex-wrap justify-center gap-3" style={{ "--d": "240ms" } as React.CSSProperties}>
@@ -90,7 +91,7 @@ export function Home() {
           { k: feed ? String(feed.agent.scored_24h) : "–", l: "pools scored in 24h" },
           { k: feed ? String(feed.agent.total) : "–", l: "calls so far" },
           { k: feed ? ago(feed.agent.last_run) : "–", l: "last scan" },
-          { k: "12", l: "checks on every pool" },
+          { k: "13", l: "checks on every pool" },
         ].map((s) => (
           <div key={s.l} className="card p-5">
             <div className="num text-2xl sm:text-3xl">{s.k}</div>
@@ -172,7 +173,7 @@ export function Home() {
               </svg>
             </div>
           </Step>
-          <Step n="02" title="Score" text="12 checks, worked out in code: who can print or freeze the token, how deep the pool is, who's buying and selling, who holds the supply.">
+          <Step n="02" title="Score" text="13 checks, worked out in code: who can print or freeze the token, whether the liquidity can be pulled, who's buying and selling, who holds the supply.">
             <div className="mx-auto w-full max-w-[220px] space-y-1.5">
               {[["Mint authority", "bg-safe"], ["Top 10 holders", "bg-danger"], ["Sellers vs buyers", "bg-caution"], ["Liquidity", "bg-safe"]].map(([l, c]) => (
                 <div key={l} className="flex items-center gap-2 rounded-lg bg-raised/70 px-3 py-1.5 text-xs">
@@ -195,18 +196,21 @@ export function Home() {
         </p>
       </section>
 
-      {/* The 12 checks */}
+      {/* The 13 checks */}
       <section id="checks" className="mx-auto max-w-5xl scroll-mt-24 px-5 pt-28">
         <div className="text-center">
-          <Eyebrow>The 12 checks</Eyebrow>
+          <Eyebrow>The 13 checks</Eyebrow>
           <h2 className="h-section mx-auto mt-3 max-w-2xl text-balance text-4xl sm:text-5xl">What the agent looks at, in plain English</h2>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {CHECKS.map((c, i) => (
-            <div key={c.key} className="card p-4 sm:p-5">
+            <div key={c.key} className={`card p-4 sm:p-5 ${c.isNew ? "col-span-2 ring-1 ring-lime/40 lg:col-span-3" : ""}`}>
               <div className="flex items-center justify-between">
                 <span className="num text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
-                <span className="rounded-full bg-raised px-2 py-0.5 text-[11px] text-dim">{c.source}</span>
+                <span className="flex gap-1.5">
+                  {c.isNew && <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[11px] font-semibold text-lime">New in v2</span>}
+                  <span className="rounded-full bg-raised px-2 py-0.5 text-[11px] text-dim">{c.source}</span>
+                </span>
               </div>
               <h3 className="mt-3 text-[15px] font-semibold sm:mt-4 sm:text-base">{c.label}</h3>
               <p className="mt-1 text-[13px] leading-snug text-lime sm:text-sm">{c.rule}</p>
@@ -215,7 +219,7 @@ export function Home() {
           ))}
         </div>
         <div className="card mt-6 grid gap-4 p-6 text-sm sm:grid-cols-3">
-          <p><Badge v="danger" /> <span className="mt-2 block text-dim">Any of the first four fails, two fails, or one fail plus two warnings.</span></p>
+          <p><Badge v="danger" /> <span className="mt-2 block text-dim">A red-line check fails (1–4 or 13), two fails, or one fail plus two warnings.</span></p>
           <p><Badge v="caution" /> <span className="mt-2 block text-dim">One fail, three warnings, or a check it couldn't run.</span></p>
           <p><Badge v="safe" /> <span className="mt-2 block text-dim">No fails, two warnings at most, and every check ran.</span></p>
         </div>

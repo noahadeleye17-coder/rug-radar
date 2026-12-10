@@ -5,7 +5,7 @@ import { num, type CoinGecko, type JsonApiList, type PoolAttributes } from "./co
 import { q } from "./db.js";
 import { grade, HORIZON_MS, type Horizon, type Snapshot } from "./grade.js";
 import { holderConcentration, score, type ScoreInputs, type ScoreResult, type Verdict } from "./score.js";
-import { getMintFacts, type MintFacts } from "./solana.js";
+import { getLpFacts, getMintFacts, type LpFacts, type MintFacts } from "./solana.js";
 import { MAJORS, safeName } from "./tokens.js";
 
 /** CoinGecko holder data shows up at about an hour old (checked Dec 7), so calls are made from 45 minutes on. */
@@ -117,10 +117,16 @@ export interface Gathered {
 /** Token info + top holders from CoinGecko, mint facts from Solana RPC, then score. */
 export async function gatherAndScore(cg: CoinGecko, list: Candidate[], nowMs = Date.now()): Promise<Gathered[]> {
   if (!list.length) return [];
-  const mints = await getMintFacts(list.map((c) => c.token)).catch((e) => {
-    console.log("rpc failed:", (e as Error).message);
-    return new Map<string, MintFacts>();
-  });
+  const [mints, lps] = await Promise.all([
+    getMintFacts(list.map((c) => c.token)).catch((e) => {
+      console.log("rpc failed:", (e as Error).message);
+      return new Map<string, MintFacts>();
+    }),
+    getLpFacts(list.filter((c) => c.dex === "pumpswap").map((c) => c.pool)).catch((e) => {
+      console.log("lp rpc failed:", (e as Error).message);
+      return new Map<string, LpFacts>();
+    }),
+  ]);
   const one = async (c: Candidate): Promise<Gathered> => {
     const [info, top] = await Promise.all([cg.tokenInfo(c.token).catch(() => null), cg.topHolders(c.token, 20).catch(() => null)]);
     const a = info?.data.attributes;
@@ -132,6 +138,7 @@ export async function gatherAndScore(cg: CoinGecko, list: Candidate[], nowMs = D
       honeypot: hp === "yes" || hp === true ? "yes" : hp === "no" || hp === false ? "no" : null,
       developerPct: num(a?.developer_holding_percentage),
       holders,
+      lp: lps.get(c.pool) ?? null,
       nowMs,
     };
     return { candidate: c, inputs, result: score(inputs), cgMint: a?.mint_authority ?? null, cgFreeze: a?.freeze_authority ?? null };
