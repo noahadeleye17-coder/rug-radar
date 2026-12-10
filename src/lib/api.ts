@@ -24,6 +24,22 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
+export type Outcome = "rugged" | "survived" | "mixed";
+export type Tally = Record<Outcome, number> & { total: number };
+export type HorizonRecord = {
+  horizon: "24h" | "7d";
+  all: Tally;
+  byVerdict: Record<Verdict, Tally>;
+  safeMisses: { pool: string; symbol: string | null; scored_at: string }[];
+  falseAlarms: number;
+};
+export type VersionRecord = {
+  scoring_version: string; calls: number; awaiting_24h: number; awaiting_7d: number; first_call: string; last_call: string;
+  horizons: HorizonRecord[];
+};
+export type TrackRecord = { last_graded: string | null; versions: VersionRecord[] };
+
+export const getTrackRecord = () => call<TrackRecord>("/api/track-record");
 export const getFeed = (verdict?: Verdict | null) => call<Feed>(`/api/verdicts${verdict ? `?verdict=${verdict}` : ""}`);
 export const getPool = (address: string) => call<PoolCall>(`/api/pools/${address}`);
 

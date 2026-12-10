@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Home } from "./pages/Home.tsx";
 import { Pool } from "./pages/Pool.tsx";
+import { TrackRecord } from "./pages/TrackRecord.tsx";
 
 export const navigate = (to: string) => {
   history.pushState(null, "", to);
@@ -16,5 +17,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", on);
   }, []);
   const pool = path.match(/^\/pool\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
-  return pool ? <Pool address={pool[1]} /> : <Home />;
+  if (pool) return <Pool address={pool[1]} />;
+  if (/^\/track-record\/?$/.test(path)) return <TrackRecord />;
+  return <Home />;
 }

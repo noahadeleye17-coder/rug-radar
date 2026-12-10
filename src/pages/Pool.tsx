@@ -108,7 +108,10 @@ export function Pool({ address }: { address: string }) {
 
           <section className="mt-14">
             <Eyebrow>Graded in public</Eyebrow>
-            <h2 className="h-section mt-3 text-3xl">How the call held up</h2>
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+              <h2 className="h-section text-3xl">How the call held up</h2>
+              <a href="/track-record" onClick={go("/track-record")} className="text-sm text-dim underline underline-offset-4 hover:text-text">All calls, against the base rate →</a>
+            </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {(["24h", "7d"] as const).map((h) => <GradeCard key={h} horizon={h} grade={data.grades.find((g) => g.horizon === h)} />)}
             </div>

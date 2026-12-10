@@ -224,6 +224,25 @@ export function Home() {
           <p><Badge v="safe" /> <span className="mt-2 block text-dim">No fails, two warnings at most, and every check ran.</span></p>
         </div>
       </section>
+
+      {/* Track record */}
+      <section className="mx-auto max-w-5xl px-5 pt-28">
+        <div className="card relative overflow-hidden p-8 sm:p-12">
+          <div className="glow pointer-events-none absolute inset-0 opacity-60" />
+          <div className="relative max-w-2xl">
+            <Eyebrow>Graded in public</Eyebrow>
+            <h2 className="h-section mt-3 text-balance text-4xl sm:text-5xl">Does it actually work? Check the grades.</h2>
+            <p className="mt-4 leading-relaxed text-dim">
+              Every call is checked again after a day and a week, and compared with how often all new pools rug anyway.
+              The misses are listed by name.
+            </p>
+            <a href="/track-record" onClick={go("/track-record")}
+              className="mt-7 inline-block rounded-full bg-lime px-6 py-3 font-semibold text-bg transition hover:brightness-110 active:scale-95">
+              See the track record ↗
+            </a>
+          </div>
+        </div>
+      </section>
     </Shell>
   );
 }
